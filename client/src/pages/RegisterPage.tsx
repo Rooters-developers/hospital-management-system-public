@@ -45,29 +45,29 @@ export default function RegisterPage() {
     setForm(f => ({ ...f, [field]: e.target.value }));
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-6">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4 sm:p-6">
       <div className="w-full max-w-lg">
-        <div className="flex items-center gap-3 mb-8">
+        <div className="flex items-center gap-3 mb-6 sm:mb-8">
           <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center">
             <Activity className="h-4 w-4 text-primary-foreground" />
           </div>
           <span className="text-lg font-bold">MediCare Clinic</span>
         </div>
 
-        <div className="bg-card border rounded-2xl p-8 shadow-sm">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold">Create Account</h2>
-            <p className="text-sm text-muted-foreground mt-1">Register as clinic staff</p>
+        <div className="bg-card border rounded-2xl p-4 sm:p-8 shadow-sm">
+          <div className="mb-4 sm:mb-6">
+            <h2 className="text-lg sm:text-xl font-bold">Create Account</h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">Register as clinic staff</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-1.5">
-                <Label>Full Name</Label>
+                <Label className="text-xs sm:text-sm">Full Name</Label>
                 <Input placeholder="Dr. John Smith" value={form.name} onChange={set("name")} required />
               </div>
               <div className="space-y-1.5">
-                <Label>Role</Label>
+                <Label className="text-xs sm:text-sm">Role</Label>
                 <Select value={form.role} onValueChange={(v: any) => setForm(f => ({ ...f, role: v }))}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
@@ -80,53 +80,53 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Email</Label>
+              <Label className="text-xs sm:text-sm">Email</Label>
               <Input type="email" placeholder="you@clinic.com" value={form.email} onChange={set("email")} required />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-1.5">
-                <Label>Password</Label>
+                <Label className="text-xs sm:text-sm">Password</Label>
                 <Input type="password" placeholder="Min. 6 characters" value={form.password} onChange={set("password")} required minLength={6} />
               </div>
               <div className="space-y-1.5">
-                <Label>Confirm Password</Label>
+                <Label className="text-xs sm:text-sm">Confirm Password</Label>
                 <Input type="password" placeholder="Repeat password" value={form.confirmPassword} onChange={set("confirmPassword")} required />
               </div>
             </div>
 
             {form.role === "doctor" && (
               <>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div className="space-y-1.5">
-                    <Label>Specialization</Label>
+                    <Label className="text-xs sm:text-sm">Specialization</Label>
                     <Input placeholder="e.g. Cardiology" value={form.specialization} onChange={set("specialization")} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Qualification</Label>
+                    <Label className="text-xs sm:text-sm">Qualification</Label>
                     <Input placeholder="e.g. MBBS, MD" value={form.qualification} onChange={set("qualification")} />
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div className="space-y-1.5">
-                    <Label>CNIC</Label>
+                    <Label className="text-xs sm:text-sm">CNIC</Label>
                     <Input placeholder="XXXXX-XXXXXXX-X" value={form.cnic} onChange={set("cnic")} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Consultation Fee (PKR)</Label>
+                    <Label className="text-xs sm:text-sm">Consultation Fee (PKR)</Label>
                     <Input type="number" placeholder="500" value={form.fee} onChange={set("fee")} />
                   </div>
                 </div>
               </>
             )}
 
-            <Button type="submit" className="w-full h-11 mt-2" disabled={registerMutation.isPending}>
+            <Button type="submit" className="w-full h-11 mt-1 sm:mt-2 text-base" disabled={registerMutation.isPending}>
               {registerMutation.isPending ? "Registering..." : "Create Account"}
             </Button>
           </form>
         </div>
 
-        <button onClick={() => setLocation("/login")} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mt-4 transition-colors">
+        <button onClick={() => setLocation("/login")} className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground mt-3 sm:mt-4 transition-colors">
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to login
         </button>

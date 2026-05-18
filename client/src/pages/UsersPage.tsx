@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -29,7 +28,7 @@ export default function UsersPage() {
   });
 
   if (user?.role !== "admin") {
-    return <div className="text-muted-foreground p-8">Access restricted to Administrators.</div>;
+    return <div className="text-muted-foreground p-4 md:p-8">Access restricted to Administrators.</div>;
   }
 
   const pendingApprovals = users?.filter(u => !u.isApproved && u.role !== "admin") ?? [];
@@ -37,7 +36,7 @@ export default function UsersPage() {
   const inactiveUsers = users?.filter(u => !u.isActive) ?? [];
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="space-y-4 md:space-y-6 max-w-5xl mx-auto">
       <div>
         <h1 className="text-2xl font-bold">User Management</h1>
         <p className="text-sm text-muted-foreground mt-1">{users?.length ?? 0} registered staff members</p>
@@ -122,31 +121,31 @@ function UserRow({ user, currentUserId, onApprove, onRoleChange, onToggleActive 
 
   return (
     <div className={cn(
-      "flex items-center justify-between p-4 rounded-xl border bg-card transition-colors",
+      "flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 sm:p-4 rounded-xl border bg-card transition-colors gap-3 sm:gap-0",
       !user.isApproved && "border-amber-200 bg-amber-50/50 dark:bg-amber-900/10",
       !user.isActive && "opacity-60"
     )}>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 min-w-0">
         <div className="h-10 w-10 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center shrink-0">
           {user.name?.charAt(0).toUpperCase()}
         </div>
-        <div>
-          <div className="flex items-center gap-2">
-            <p className="text-sm font-semibold">{user.name}</p>
-            {isSelf && <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-semibold">You</span>}
-            {!user.isApproved && <span className="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-semibold">Pending</span>}
-            {!user.isActive && <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded font-semibold">Inactive</span>}
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="text-sm font-semibold truncate">{user.name}</p>
+            {isSelf && <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">You</span>}
+            {!user.isApproved && <span className="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">Pending</span>}
+            {!user.isActive && <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">Inactive</span>}
           </div>
-          <p className="text-xs text-muted-foreground">{user.email}</p>
+          <p className="text-xs text-muted-foreground truncate">{user.email}</p>
           {user.specialization && <p className="text-xs text-muted-foreground">{user.specialization}</p>}
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
         {/* Role selector */}
         {!isSelf && (
           <Select value={user.role} onValueChange={onRoleChange}>
-            <SelectTrigger className="h-8 text-xs w-32">
+            <SelectTrigger className="h-8 text-xs sm:w-32 w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -160,14 +159,14 @@ function UserRow({ user, currentUserId, onApprove, onRoleChange, onToggleActive 
 
         {/* Approve/reject for pending */}
         {!user.isApproved && !isSelf && (
-          <>
-            <Button size="sm" onClick={() => onApprove(true)} className="gap-1.5 h-8">
-              <CheckCircle className="h-3.5 w-3.5" /> Approve
+          <div className="flex gap-2 w-full sm:w-auto">
+            <Button size="sm" onClick={() => onApprove(true)} className="gap-1.5 h-8 flex-1 sm:flex-none text-xs">
+              <CheckCircle className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Approve</span>
             </Button>
-            <Button size="sm" variant="destructive" onClick={() => onApprove(false)} className="h-8">
+            <Button size="sm" variant="destructive" onClick={() => onApprove(false)} className="h-8 flex-1 sm:flex-none">
               <XCircle className="h-3.5 w-3.5" />
             </Button>
-          </>
+          </div>
         )}
 
         {/* Toggle active */}
@@ -176,9 +175,9 @@ function UserRow({ user, currentUserId, onApprove, onRoleChange, onToggleActive 
             size="sm"
             variant={user.isActive ? "outline" : "default"}
             onClick={() => onToggleActive(!user.isActive)}
-            className="h-8 gap-1.5"
+            className="h-8 gap-1.5 w-full sm:w-auto text-xs"
           >
-            {user.isActive ? <><UserX className="h-3.5 w-3.5" /> Deactivate</> : <><UserCheck className="h-3.5 w-3.5" /> Activate</>}
+            {user.isActive ? <><UserX className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Deactivate</span></> : <><UserCheck className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Activate</span></>}
           </Button>
         )}
       </div>

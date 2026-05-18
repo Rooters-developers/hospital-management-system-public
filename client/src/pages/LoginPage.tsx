@@ -32,7 +32,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-background">
       {/* Left panel */}
       <div className="hidden lg:flex flex-col w-[45%] bg-sidebar p-12 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
@@ -72,9 +72,9 @@ export default function LoginPage() {
       </div>
 
       {/* Right panel */}
-      <div className="flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-md space-y-8">
-          <div className="lg:hidden flex items-center gap-3 mb-8">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <div className="w-full max-w-md space-y-6 sm:space-y-8">
+          <div className="lg:hidden flex items-center gap-3 mb-6 sm:mb-8">
             <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center">
               <Activity className="h-4 w-4 text-primary-foreground" />
             </div>
@@ -82,11 +82,11 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Sign in to your account</h2>
-            <p className="text-muted-foreground mt-1.5 text-sm">Enter your credentials to access the system</p>
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground">Sign in to your account</h2>
+            <p className="text-muted-foreground mt-1 sm:mt-1.5 text-xs sm:text-sm">Enter your credentials to access the system</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-sm font-medium">Email address</Label>
               <div className="relative">
@@ -119,7 +119,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(s => !s)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-1"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -128,7 +128,7 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              className="w-full h-11 font-semibold"
+              className="w-full h-11 font-semibold text-base"
               disabled={loginMutation.isPending}
             >
               {loginMutation.isPending ? "Signing in..." : "Sign in"}
@@ -136,19 +136,19 @@ export default function LoginPage() {
           </form>
 
           <div className="text-center">
-            <span className="text-sm text-muted-foreground">Don't have an account? </span>
+            <span className="text-xs sm:text-sm text-muted-foreground">Don't have an account? </span>
             <button
               onClick={() => setLocation("/register")}
-              className="text-sm font-medium text-primary hover:underline"
+              className="text-xs sm:text-sm font-medium text-primary hover:underline"
             >
               Register
             </button>
           </div>
 
           {/* Demo credentials */}
-          <div className="border rounded-lg p-4 bg-muted/30">
+          <div className="border rounded-lg p-3 sm:p-4 bg-muted/30">
             <p className="text-xs font-semibold text-muted-foreground mb-2">Demo Credentials</p>
-            <div className="space-y-1">
+            <div className="space-y-1 max-h-48 overflow-y-auto">
               {[
                 { role: "Admin", email: "admin@clinic.com", pass: "admin123" },
                 { role: "Doctor", email: "doctor@clinic.com", pass: "doctor123" },
@@ -159,10 +159,10 @@ export default function LoginPage() {
                   key={c.role}
                   type="button"
                   onClick={() => { setEmail(c.email); setPassword(c.pass); }}
-                  className="w-full text-left text-xs p-1.5 rounded hover:bg-accent transition-colors flex items-center gap-2"
+                  className="w-full text-left text-xs p-2 rounded hover:bg-accent transition-colors flex items-center gap-2 min-h-[36px]"
                 >
-                  <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold role-${c.role.toLowerCase()}`}>{c.role}</span>
-                  <span className="text-muted-foreground">{c.email}</span>
+                  <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold role-${c.role.toLowerCase()} whitespace-nowrap`}>{c.role}</span>
+                  <span className="text-muted-foreground truncate text-[11px]">{c.email}</span>
                 </button>
               ))}
             </div>

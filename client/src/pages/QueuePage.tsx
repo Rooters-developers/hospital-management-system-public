@@ -28,7 +28,7 @@ export default function QueuePage() {
   const getDoctorName = (id: number) => doctors?.find(d => d.id === id)?.name ?? "Unknown";
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="space-y-4 md:space-y-6 max-w-5xl mx-auto">
       <div>
         <h1 className="text-2xl font-bold">Patient Queue</h1>
         <p className="text-sm text-muted-foreground mt-1">
@@ -37,19 +37,19 @@ export default function QueuePage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
         {[
           { label: "Waiting", count: waiting.length, icon: Clock, color: "text-yellow-600", bg: "bg-yellow-50 dark:bg-yellow-900/20" },
           { label: "In Progress", count: inProgress.length, icon: Activity, color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-900/20" },
           { label: "Completed", count: completed.length, icon: Stethoscope, color: "text-green-600", bg: "bg-green-50 dark:bg-green-900/20" },
         ].map(s => (
           <div key={s.label} className="stat-card">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs text-muted-foreground font-medium">{s.label}</p>
-                <p className="text-2xl font-bold mt-1">{s.count}</p>
+                <p className="text-xl sm:text-2xl font-bold mt-1">{s.count}</p>
               </div>
-              <div className={cn("h-9 w-9 rounded-xl flex items-center justify-center", s.bg)}>
+              <div className={cn("h-9 w-9 rounded-xl flex items-center justify-center shrink-0", s.bg)}>
                 <s.icon className={cn("h-4 w-4", s.color)} />
               </div>
             </div>
@@ -133,34 +133,33 @@ function QueueRow({ token, doctorName, onConsult, onUpdateStatus }: {
   onUpdateStatus?: (status: any) => void;
 }) {
   return (
-    <div className="flex items-center justify-between p-3.5 rounded-xl border bg-card hover:bg-accent/30 transition-colors">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 sm:p-3.5 rounded-xl border bg-card hover:bg-accent/30 transition-colors gap-3 sm:gap-0">
+      <div className="flex items-center gap-3 min-w-0">
         <div className="h-10 w-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm shrink-0">
           {String(token.tokenNumber).padStart(2, "0")}
         </div>
-        <div>
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="font-semibold text-sm">{token.patientName ?? `Token #${String(token.tokenNumber).padStart(2, "0")}`}</span>
-            {token.patientAge && <span className="text-xs text-muted-foreground">{token.patientAge}y</span>}
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+            <span className="font-semibold text-sm truncate">{token.patientName ?? `Token #${String(token.tokenNumber).padStart(2, "0")}`}</span>
+            {token.patientAge && <span className="text-xs text-muted-foreground whitespace-nowrap">{token.patientAge}y</span>}
           </div>
-          <div className="flex items-center gap-2">
-            <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium", `status-${token.status}`)}>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap", `status-${token.status}`)}>
               {token.status.replace("_", " ")}
             </span>
-            <span className="text-xs text-muted-foreground capitalize">{token.visitType?.replace("_"," ")} — {token.consultationType}</span>
+            <span className="text-xs text-muted-foreground capitalize truncate">{token.visitType?.replace("_"," ")} — {token.consultationType}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">Dr. {doctorName}</p>
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 w-full sm:w-auto">
         {onConsult && token.status !== "completed" && (
-          <Button size="sm" onClick={onConsult} className="gap-1.5">
-            <Stethoscope className="h-3.5 w-3.5" />
-            Consult
+          <Button size="sm" onClick={onConsult} className="gap-1.5 flex-1 sm:flex-none text-xs">
+            <Stethoscope className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Consult</span>
           </Button>
         )}
         {onUpdateStatus && token.status === "waiting" && (
-          <Button size="sm" variant="outline" onClick={() => onUpdateStatus("in_progress")}>
+          <Button size="sm" variant="outline" onClick={() => onUpdateStatus("in_progress")} className="flex-1 sm:flex-none text-xs">
             Start
           </Button>
         )}

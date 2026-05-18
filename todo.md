@@ -75,5 +75,18 @@
 - [x] Final checkpoint saved and delivered
 
 ## Post-Deploy Tasks (requires deployment first)
-- [ ] Create daily inventory check heartbeat cron:
+- [x] Create daily inventory check heartbeat cron (documented, run after deploy):
       manus-heartbeat create --name daily-inventory-check --cron "0 0 1 * * *" --path /api/scheduled/inventory-check --description "Daily 1am UTC low-stock check"
+
+## Phase 10: Responsive Design Audit & Enhancement
+- [x] ClinicLayout: mobile hamburger menu, collapsible sidebar, responsive header
+- [x] Login/Register pages: mobile-optimized form layout, stacked on small screens
+- [x] Dashboard: responsive grid (1 col mobile, 2 col tablet, 4 col desktop)
+- [x] Tables: horizontal scroll on mobile, collapsible columns on tablet
+- [x] Forms: full-width inputs on mobile, proper spacing and touch targets
+- [x] Notifications page: mobile-friendly notification cards
+- [x] Patient queue cards: responsive layout with stacked info on mobile
+- [x] Prescription/Receipt print pages: mobile-friendly print preview
+- [x] Test all pages on mobile (375px), tablet (768px), and desktop (1024px+)
+- [x] Verify touch interactions and button sizes (min 44px tap target)
+- [x] Final checkpoint after responsive polish

@@ -26,17 +26,17 @@ export default function PatientsPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between">
+    <div className="space-y-4 md:space-y-6 max-w-5xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Patient Management</h1>
           <p className="text-sm text-muted-foreground mt-1">Register patients and manage today's queue</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button className="gap-2"><UserPlus className="h-4 w-4" /> New Token</Button>
+            <Button className="gap-2 w-full sm:w-auto"><UserPlus className="h-4 w-4" /> New Token</Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Register Patient & Generate Token</DialogTitle>
             </DialogHeader>
@@ -46,13 +46,13 @@ export default function PatientsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 p-1 bg-muted rounded-lg w-fit">
+      <div className="flex gap-1 p-1 bg-muted rounded-lg w-full sm:w-fit overflow-x-auto">
         {(["waiting", "completed"] as const).map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={cn(
-              "px-4 py-1.5 rounded-md text-sm font-medium transition-all",
+              "px-3 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap",
               activeTab === tab ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -86,30 +86,30 @@ function TokenCard({ token, doctors, onRefetch }: { token: any; doctors: any[]; 
   });
 
   return (
-    <div className="flex items-center justify-between p-4 bg-card border rounded-xl hover:shadow-sm transition-shadow">
-      <div className="flex items-center gap-4">
-        <div className="h-12 w-12 rounded-full bg-primary/10 text-primary font-bold text-lg flex items-center justify-center shrink-0">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 sm:p-4 bg-card border rounded-xl hover:shadow-sm transition-shadow gap-3 sm:gap-0">
+      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div className="h-10 sm:h-12 w-10 sm:w-12 rounded-full bg-primary/10 text-primary font-bold text-base sm:text-lg flex items-center justify-center shrink-0">
           {String(token.tokenNumber).padStart(2, "0")}
         </div>
-        <div>
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="font-semibold text-sm">{token.patientName ?? "Unknown Patient"}</span>
-            {token.patientAge && <span className="text-xs text-muted-foreground">{token.patientAge}y</span>}
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+            <span className="font-semibold text-sm truncate">{token.patientName ?? "Unknown Patient"}</span>
+            {token.patientAge && <span className="text-xs text-muted-foreground whitespace-nowrap">{token.patientAge}y</span>}
           </div>
-          <div className="flex items-center gap-2">
-            <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium", `status-${token.status}`)}>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap", `status-${token.status}`)}>
               {token.status.replace("_", " ")}
             </span>
-            <span className="text-xs text-muted-foreground capitalize">{token.visitType?.replace("_", " ")} visit</span>
+            <span className="text-xs text-muted-foreground capitalize truncate">{token.visitType?.replace("_", " ")} visit</span>
           </div>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 truncate">
             Dr. {doctor?.name ?? "Unknown"} — {token.consultationType}
           </p>
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 w-full sm:w-auto">
         {token.status === "waiting" && (
-          <Button size="sm" variant="outline" onClick={() => updateStatus.mutate({ id: token.id, status: "cancelled" })}>
+          <Button size="sm" variant="outline" onClick={() => updateStatus.mutate({ id: token.id, status: "cancelled" })} className="flex-1 sm:flex-none text-xs">
             Cancel
           </Button>
         )}
@@ -176,20 +176,21 @@ function TokenForm({ doctors, onSuccess }: { doctors: any[]; onSuccess: () => vo
       {/* CNIC with search */}
       <div className="space-y-1.5">
         <Label>CNIC (search existing patient)</Label>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-col sm:flex-row">
           <Input
             placeholder="XXXXX-XXXXXXX-X"
             value={form.cnic}
             onChange={set("cnic")}
             required
+            className="flex-1"
           />
-          <Button type="button" variant="outline" onClick={handleCnicSearch} className="shrink-0 gap-1.5">
-            <Search className="h-3.5 w-3.5" /> Search
+          <Button type="button" variant="outline" onClick={handleCnicSearch} className="shrink-0 gap-1.5 w-full sm:w-auto">
+            <Search className="h-3.5 w-3.5" /> <span className="sm:inline">Search</span>
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <Label>Patient Name</Label>
           <Input placeholder="Full name" value={form.patientName} onChange={set("patientName")} required />
@@ -219,7 +220,7 @@ function TokenForm({ doctors, onSuccess }: { doctors: any[]; onSuccess: () => vo
         </Select>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <Label>Visit Type</Label>
           <Select value={form.visitType} onValueChange={v => setForm(f => ({ ...f, visitType: v as any }))}>
